@@ -2,7 +2,7 @@
 (()=>{'use strict';const $=id=>document.getElementById(id);const db=window.supabase.createClient('https://eqfklqcbemutyninqcid.supabase.co','sb_publishable_2xFw2pDkMd_QlQTn67OZWA_NmERmQHV');
 const id=new URLSearchParams(location.search).get('id');let user=null,trip=null,busy=false,queue=Promise.resolve(),currentOpen=null;
 const fields=[
-{key:'purpose',label:'Цель поездки?',values:['Работа','Пляж','Горы','Город']},
+{key:'purpose',label:'Цель поездки?',values:['Работа','Пляж','Горы','Город','Дом']},
 {key:'duration',label:'Надолго едем?',values:['На неделю','На выходные','На 2 недели','На день','На месяц и более']},
 {key:'company',label:'С кем?',values:['Друзья','Одна','Романтик','Семья']},
 {key:'transport',label:'Чем добираемся?',values:['Автомобиль / Кемпер','Поезд','Самолёт','Автобус','Мотоцикл','Водный транспорт','Автостоп','Велосипед']},
