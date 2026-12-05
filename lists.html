@@ -58,7 +58,7 @@ function buildBoard(){
  const root=$('listsGrid');root.replaceChildren();
  for(const cat of categories){
   const col=document.createElement('section');col.className='list-col';col.dataset.category=cat;
-  const head=document.createElement('div');head.className='list-head';const title=document.createElement('h2');title.textContent=cat;head.append(title);
+  const head=document.createElement('div');head.className='list-head';const title=document.createElement('h2');title.textContent=cat==='MSA'?'Today':cat;head.append(title);
   const list=document.createElement('div');list.className='list-items';list.dataset.list=cat;
   const form=document.createElement('form');form.className='list-add';form.setAttribute('aria-label','Добавить пункт в '+cat);
   const input=document.createElement('input');input.type='text';input.placeholder='Новый пункт';input.maxLength=1000;input.required=true;input.setAttribute('aria-label','Новый пункт для '+cat);
