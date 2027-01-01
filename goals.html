@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Цели 2027 · Дневник</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f5;color:#282d31;font:15px system-ui,-apple-system,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 20px 65px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:29px;margin:4px 0}h2{font-size:20px;margin:0}
+.nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+button,.nav a{font:inherit;cursor:pointer;background:#fff;border:1px solid #cbd1d5;border-radius:9px;padding:9px 12px;color:#282d31;text-decoration:none}
+button:hover,.nav a:hover{background:#ebedef}
+.nav .page-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;padding:8px}
+.nav .page-icon svg{width:23px;height:23px}
+.nav .page-icon.current{background:#f05443;color:white;border-color:#f05443}
+.muted,#status{color:#747c83;font-size:13px}
+#status{min-height:19px;margin:10px 0}
+.hidden{display:none!important}
+.login{background:#fff;border:1px solid #dfe3e6;border-radius:16px;padding:20px;max-width:430px;margin:45px auto}
+.login input{display:block;width:100%;padding:12px;border:1px solid #cbd1d5;border-radius:9px;margin:6px 0 12px}
+.login button{margin-right:7px}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start;margin-top:16px}
+.board{background:white;border:1px solid #dfe3e6;border-radius:16px;min-width:0;min-height:275px;overflow:hidden}
+.board-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #e6eaed}
+.board-head .count{background:#f1f2f3;border-radius:20px;padding:5px 10px;font-size:13px;color:#626a70}
+#doneBoard .board-head{background:#f7fbf8}
+#doneBoard .count{background:#e2f1e7;color:#28794b}
+.goal-add{display:flex;gap:9px;padding:15px 20px 5px}
+.goal-add input{flex:1;min-width:0;border:1px solid #cbd1d5;padding:11px 12px;border-radius:9px;font:inherit}
+.primary{border:1px solid #f05443;background:#f05443;color:white;font-weight:600}
+.primary:hover{background:#df483d}
+.goal-list{padding:10px 18px 20px;min-height:120px}
+.goal{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #eef0f1}
+.goal:last-child{border-bottom:0}
+.goal-toggle{flex:0 0 27px;width:27px;height:27px;border:1.5px solid #c9cdd0;border-radius:50%;padding:4px;display:grid;place-items:center;margin-top:1px;color:#777}
+.goal-toggle:hover{border-color:#f05443;color:#f05443}
+.goal.done .goal-toggle{background:#399766;border-color:#399766;color:white}
+.goal-title{flex:1;min-width:0;line-height:1.5;overflow-wrap:anywhere;padding-top:3px}
+.goal.done .goal-title{color:#727c75}
+.goal-actions{display:flex;flex:0 0 auto;gap:3px}
+.goal-actions button{border:0;background:transparent;color:#899198;padding:3px 6px;font-size:16px}
+.goal-actions button:hover{color:#f05443;background:#f7f7f7}
+.goal-date{display:block;color:#9aa3a8;font-size:11px;margin-top:3px}
+.empty{font-size:13px;color:#90989e;text-align:center;padding:25px 9px}
+.summary{font-size:13px;color:#747c83;margin-top:12px}
+@media(max-width:700px){main{padding:12px}.boards{grid-template-columns:1fr}.board{min-height:180px}.goal-add{padding:14px 14px 4px}.board-head{padding:15px}.goal-list{padding:8px 14px 18px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.min.js"></script>
+</head><body><main>
+<div class="header"><h1>Цели 2027</h1><nav class="nav"><a href="./" class="page-icon" title="Дневник" aria-label="Дневник"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6.5 6.5 11 11M4 9l5-5m6 16 5-5M2 7l5-5m10 20 5-5M5 12l7-7m0 14 7-7"/></svg></a> <a href="./medical.html" class="page-icon" title="Медосмотры" aria-label="Медосмотры"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></a> <a href="./lists.html" class="page-icon" title="Списки" aria-label="Списки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2"/></svg></a> <a href="./soul.html" class="page-icon" title="Душа" aria-label="Душа"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg></a> <a href="./travel.html" class="page-icon" title="В дорогу" aria-label="В дорогу"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 9 15m13-13-7 20-4-9-9-4z"/></svg></a> <a href="./finance.html" class="page-icon" title="Финансы" aria-label="Финансы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m3-9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9"/></svg></a> <a href="./goals.html" class="page-icon current" title="Цели 2027" aria-label="Цели 2027" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></a> <a href="./gallery.html" class="page-icon" title="Галерея" aria-label="Галерея"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg></a><button id="logout" type="button">Выйти</button></nav></div>
+<p id="status" role="status" aria-live="polite">Подключение…</p>
+<section id="login" class="login hidden"><h2>Войти</h2><p>Используй данные входа от дневника.</p><input type="email" id="email" placeholder="Email" autocomplete="email"><input type="password" id="password" placeholder="Пароль" autocomplete="current-password"><button id="passwordLogin" type="button">Войти</button><button id="send" type="button">Ссылка на email</button><p id="loginMessage" role="status"></p></section>
+
+<section id="app" class="hidden">
+<div class="boards">
+<section class="board" id="todoBoard"><div class="board-head"><h2>Цели</h2><span class="count" id="todoCount">0</span></div>
+<form id="addGoal" class="goal-add"><input id="goalInput" type="text" maxlength="500" required placeholder="Добавить новую цель" aria-label="Новая цель"><button class="primary" type="submit" id="goalAddButton">+</button></form>
+<div class="goal-list" id="todoList"></div></section>
+<section class="board" id="doneBoard"><div class="board-head"><h2>Готово</h2><span class="count" id="doneCount">0</span></div><div class="goal-list" id="doneList"></div></section>
+</div><p class="summary" id="goalSummary"></p>
+</section>
+</main><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const db=window.supabase.createClient('https://eqfklqcbemutyninqcid.supabase.co','sb_publishable_2xFw2pDkMd_QlQTn67OZWA_NmERmQHV');
+let user=null,lastUserId=null,goals=[],busy=new Set();
+function status(v){$('status').textContent=v}
+function render(){
+ const todo=goals.filter(x=>!x.is_done),done=goals.filter(x=>x.is_done);
+ $('todoCount').textContent=todo.length;
+ $('doneCount').textContent=done.length;
+ $('goalSummary').textContent=goals.length?'Выполнено '+done.length+' из '+goals.length+' целей':'';
+ for(const [items,id,isDone] of [[todo,'todoList',false],[done,'doneList',true]]){
+  const host=$(id);host.replaceChildren();
+  if(!items.length){const empty=document.createElement('p');empty.className='empty';empty.textContent=isDone?'Выполненные цели появятся здесь':'Добавь первую цель на 2027 год';host.append(empty)}
+  for(const item of items){
+   const el=document.createElement('div');el.className='goal'+(isDone?' done':'');
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='goal-toggle';toggle.textContent=isDone?'✓':'';
+   toggle.title=isDone?'Вернуть в цели':'Отметить выполненной';
+   toggle.setAttribute('aria-label',toggle.title+': '+item.title);
+   toggle.disabled=busy.has(item.id);toggle.onclick=()=>setDone(item,!item.is_done);
+   const name=document.createElement('div');name.className='goal-title';name.textContent=item.title;
+   if(isDone&&item.completed_at){const d=document.createElement('small');d.className='goal-date';d.textContent='Выполнено '+new Date(item.completed_at).toLocaleDateString('ru-RU');name.append(d)}
+   const actions=document.createElement('div');actions.className='goal-actions';
+   const edit=document.createElement('button');edit.type='button';edit.textContent='✎';edit.title='Редактировать';edit.setAttribute('aria-label','Редактировать '+item.title);edit.disabled=busy.has(item.id);edit.onclick=()=>editGoal(item);
+   const del=document.createElement('button');del.type='button';del.textContent='×';del.title='Удалить';del.setAttribute('aria-label','Удалить '+item.title);del.disabled=busy.has(item.id);del.onclick=()=>removeGoal(item);
+   actions.append(edit,del);el.append(toggle,name,actions);host.append(el)
+  }
+ }
+}
+async function loadGoals(){
+ if(!user)return;status('Загрузка целей…');
+ const {data,error}=await db.from('annual_goals').select('id,title,is_done,completed_at,created_at').eq('user_id',user.id).eq('goal_year',2027).order('created_at',{ascending:true});
+ if(error){status('Ошибка загрузки: '+error.message);return}
+ goals=data||[];render();status('')
+}
+$('addGoal').onsubmit=async e=>{
+ e.preventDefault();if(!user)return;const input=$('goalInput'),title=input.value.trim();if(!title)return;
+ const btn=$('goalAddButton');btn.disabled=true;input.disabled=true;
+ try{
+  const {data,error}=await db.from('annual_goals').insert({user_id:user.id,goal_year:2027,title}).select('id,title,is_done,completed_at,created_at').single();
+  if(error)throw error;goals.push(data);input.value='';render();status('')
+ }catch(e){status('Ошибка добавления: '+e.message)}
+ finally{btn.disabled=false;input.disabled=false;input.focus()}
+};
+async function setDone(item,done){
+ if(!user||busy.has(item.id))return;busy.add(item.id);const before={...item};
+ item.is_done=done;item.completed_at=done?new Date().toISOString():null;render();
+ try{const {error}=await db.from('annual_goals').update({is_done:item.is_done,completed_at:item.completed_at}).eq('id',item.id).eq('user_id',user.id);
+  if(error)throw error;status('')
+ }catch(e){Object.assign(item,before);status('Ошибка сохранения: '+e.message)}
+ finally{busy.delete(item.id);render()}
+}
+async function editGoal(item){
+ if(!user||busy.has(item.id))return;const title=prompt('Изменить цель:',item.title);if(title===null||title.trim()===item.title)return;
+ if(!title.trim()||title.trim().length>500){status('Название должно содержать от 1 до 500 символов');return}
+ busy.add(item.id);const before=item.title;item.title=title.trim();render();
+ try{const {error}=await db.from('annual_goals').update({title:item.title}).eq('id',item.id).eq('user_id',user.id);if(error)throw error;status('')}
+ catch(e){item.title=before;status('Ошибка сохранения: '+e.message)}
+ finally{busy.delete(item.id);render()}
+}
+async function removeGoal(item){
+ if(!user||busy.has(item.id)||!confirm('Удалить цель «'+item.title+'»?'))return;
+ busy.add(item.id);render();
+ try{const {error}=await db.from('annual_goals').delete().eq('id',item.id).eq('user_id',user.id);
+  if(error)throw error;goals=goals.filter(x=>x.id!==item.id);status('')
+ }catch(e){status('Ошибка удаления: '+e.message)}
+ finally{busy.delete(item.id);render()}
+}
+$('logout').onclick=()=>db.auth.signOut();
+$('passwordLogin').onclick=async()=>{
+ const email=$('email').value.trim(),password=$('password').value;
+ if(!email||!password){$('loginMessage').textContent='Введи email и пароль';return}
+ const button=$('passwordLogin');button.disabled=true;$('loginMessage').textContent='Вход…';
+ try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;$('loginMessage').textContent=''}
+ catch(e){$('loginMessage').textContent='Ошибка: '+e.message}
+ finally{button.disabled=false}
+};
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('passwordLogin').click()});
+$('send').onclick=async()=>{const email=$('email').value.trim();if(!email)return;const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});$('loginMessage').textContent=error?error.message:'Проверь email'};
+
+let authenticating=false;
+async function auth(){
+ if(authenticating)return;authenticating=true;
+ try{
+  const {data,error}=await db.auth.getSession();if(error)throw error;
+  user=data?.session?.user||null;
+  $('login').classList.toggle('hidden',!!user);$('app').classList.toggle('hidden',!user);
+  if(user&&user.id!==lastUserId){lastUserId=user.id;await loadGoals()}
+  if(!user){lastUserId=null;goals=[];render();status('')}
+ }catch(e){status('Ошибка входа: '+e.message)}
+ finally{authenticating=false}
+}
+db.auth.onAuthStateChange(()=>setTimeout(auth,0));auth();
+})();
+</script></body></html>
