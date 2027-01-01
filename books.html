@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f4f5;color:#282d31;font:15px system-ui,-apple-system,sans-serif}
-main{max-width:1260px;margin:0 auto;padding:20px 20px 65px}
+main{max-width:1080px;margin:0 auto;padding:20px 20px 65px}
 .header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 h1{font-size:29px;margin:4px 0}
 .nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -19,32 +19,52 @@ button:disabled{opacity:.55;cursor:default}
 .login{background:#fff;border:1px solid #dfe3e6;border-radius:16px;padding:20px;max-width:430px;margin:45px auto}
 .login input{display:block;width:100%;padding:12px;border:1px solid #cbd1d5;border-radius:9px;margin:6px 0 12px}
 .login button{margin-right:7px}
-.book-card{background:white;border:1px solid #dfe3e6;border-radius:16px;padding:18px;margin-top:16px}
-.book-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
-.book-tools p{margin:0;color:#7a8289;font-size:13px}
-.primary{background:#f05443;color:white;border-color:#f05443;font-weight:600}
+.heading-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0}
+.heading-row .counts{color:#747c83;font-size:13px}
+.primary{background:#f05443;border-color:#f05443;color:white;font-weight:650}
 .primary:hover{background:#e14737}
-.table-scroll{overflow-x:auto;border:1px solid #e6eaed;border-radius:12px}
-table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:920px}
-col.start,col.finish{width:143px}
-col.book-title{width:205px}
-col.author{width:175px}
-col.actions{width:114px}
-thead{background:#f6f7f8}
-th{text-align:left;color:#606a72;font-size:13px;padding:14px 10px;border-bottom:1px solid #dfe3e6;font-weight:650}
-td{padding:10px 8px;vertical-align:top;border-bottom:1px solid #edf0f2}
-tr:last-child td{border-bottom:0}
-td input,td textarea{width:100%;font:inherit;color:#282d31;border:1px solid #d7dce0;background:#fff;border-radius:8px;padding:9px;min-width:0}
-td input:focus,td textarea:focus{outline:2px solid #f3b4a9;outline-offset:0;border-color:#f05443}
-td textarea{resize:vertical;min-height:64px;max-height:300px;line-height:1.45}
-td input[type=date]{font-size:13px;padding:9px 5px}
-.row-actions{display:flex;gap:5px;align-items:center}
-.row-actions button{padding:8px;white-space:nowrap;font-size:13px}
-.row-actions .save{background:#f05443;color:white;border-color:#f05443}
-.row-actions .delete{color:#878e95}
-.draft{background:#fffaf8}
-.empty{text-align:center;color:#8e969c;padding:35px;font-size:14px}
-@media(max-width:700px){main{padding:12px}.book-card{padding:12px}.book-tools{align-items:flex-start}}
+.books-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.book-tile{background:white;border:1px solid #dfe3e6;border-radius:14px;min-width:0;height:380px;overflow:hidden;position:relative}
+.cover-action{padding:0;border:0;border-radius:0;width:100%;height:100%;display:flex;flex-direction:column;text-align:center;background:white}
+.cover-action:hover{background:#f9f9f9}
+.cover-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e8eaec;overflow:hidden}
+.cover-art img{width:100%;height:100%;display:block;object-fit:contain}
+.cover-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:22px;text-align:center;min-height:100%;width:100%;background:linear-gradient(145deg,#e1e4e6,#faf7f5)}
+.cover-placeholder svg{width:58px;height:58px;color:#8e969c}
+.cover-placeholder strong{font-size:19px;line-height:1.28;overflow-wrap:anywhere;max-width:100%}
+.cover-placeholder span{font-size:14px;color:#747c83;overflow-wrap:anywhere}
+.book-details{display:flex;flex-direction:column;height:100%;padding:15px 17px 18px;gap:9px}
+.book-details-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.icon-btn{border:0;background:transparent;padding:5px 7px;font-size:18px;color:#626a70}
+.icon-btn:hover{color:#f05443;background:#f1f2f3}
+.book-dates{font-size:12px;color:#7a8389}
+.book-details h2{font-size:20px;line-height:1.24;margin:0;overflow-wrap:anywhere}
+.book-author{font-size:14px;color:#717a82;overflow-wrap:anywhere}
+.book-thoughts{font-size:14px;line-height:1.53;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto;min-height:0;flex:1;padding-top:12px;border-top:1px solid #eceef0}
+.book-thoughts:empty:before{content:'Мысли пока не добавлены';color:#9aa0a5}
+.empty{grid-column:1/-1;background:white;border:1px dashed #dfe3e6;border-radius:14px;text-align:center;color:#8f979d;padding:40px 15px}
+.overlay{position:fixed;inset:0;background:rgba(22,29,34,.55);display:flex;justify-content:center;align-items:center;padding:16px;z-index:100}
+.modal{background:white;border-radius:16px;padding:23px;max-width:640px;width:100%;max-height:min(94vh,880px);overflow-y:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.modal-head h2{font-size:21px;margin:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .wide{grid-column:1/-1}
+.form-grid label,.cover-input-label{display:block;font-weight:600;font-size:13px}
+.form-grid input,.form-grid textarea{display:block;width:100%;border:1px solid #cbd1d5;border-radius:9px;padding:11px;font:inherit;margin-top:6px;background:white;color:#282d31}
+.form-grid textarea{resize:vertical;min-height:115px;line-height:1.5}
+.cover-field{display:flex;gap:16px;align-items:flex-start}
+.cover-preview{flex:0 0 106px;width:106px;height:144px;border-radius:8px;background:#e8eaec;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;color:#8e979d;text-align:center}
+.cover-preview img{width:100%;height:100%;object-fit:contain}
+.cover-controls{flex:1;min-width:0}
+.cover-controls input{font-size:13px;padding:10px}
+.cover-controls .muted{margin:7px 0}
+.modal-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.modal-actions-right{display:flex;gap:8px}
+.danger{border:0;background:transparent;color:#aa4b48}
+.danger:hover{color:#8f3431}
+#modalError{color:#b64040;font-size:13px;margin:8px 0}
+@media(max-width:700px){main{padding:12px}.books-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.book-tile{height:320px}.book-details{padding:12px}.book-details h2{font-size:17px}}
+@media(max-width:470px){.books-grid{grid-template-columns:1fr}.book-tile{height:400px}.modal{padding:16px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.min.js"></script>
 </head><body><main>
@@ -53,79 +73,189 @@ td input[type=date]{font-size:13px;padding:9px 5px}
 <section id="login" class="login hidden"><h2>Войти</h2><p>Используй данные входа от дневника.</p><input type="email" id="email" placeholder="Email" autocomplete="email"><input type="password" id="password" placeholder="Пароль" autocomplete="current-password"><button id="passwordLogin" type="button">Войти</button><button id="send" type="button">Ссылка на email</button><p id="loginMessage" role="status"></p></section>
 
 
+
 <section id="app" class="hidden">
-<div class="book-card">
-<div class="book-tools"><p id="booksCount">Прочитано: 0 · В процессе: 0</p><button id="addBook" type="button" class="primary">+ Добавить книгу</button></div>
-<div class="table-scroll"><table aria-label="Мои книги"><colgroup><col class="start"><col class="finish"><col class="book-title"><col class="author"><col><col class="actions"></colgroup>
-<thead><tr><th>Начала читать</th><th>Закончила читать</th><th>Название произведения</th><th>Автор</th><th>Мои мысли</th><th></th></tr></thead>
-<tbody id="booksBody"><tr><td class="empty" colspan="6">Пока нет записей</td></tr></tbody></table></div>
-</div></section>
-</main><script>
+<div class="heading-row"><span class="counts" id="booksCount"></span><button id="addBook" type="button" class="primary">+ Добавить книгу</button></div>
+<div class="books-grid" id="booksGrid"></div>
+</section>
+</main>
+<div id="bookOverlay" class="overlay hidden" role="presentation">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+<div class="modal-head"><h2 id="modalHeading">Новая книга</h2><button class="icon-btn" type="button" id="closeModal" aria-label="Закрыть">×</button></div>
+<form id="bookForm">
+<div class="form-grid">
+<label>Начала читать<input id="started_on" type="date"></label>
+<label>Закончила читать<input id="finished_on" type="date"></label>
+<label>Название произведения<input id="bookTitle" type="text" maxlength="500" required placeholder="Название книги"></label>
+<label>Автор<input id="bookAuthor" type="text" maxlength="500" placeholder="Автор"></label>
+<label class="wide">Мои мысли<textarea id="bookThoughts" maxlength="20000" rows="5" placeholder="Впечатления, цитаты, заметки…"></textarea></label>
+<div class="wide"><span class="cover-input-label">Обложка книги</span><div class="cover-field"><div id="coverPreview" class="cover-preview">Нет обложки</div><div class="cover-controls"><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"><p class="muted">JPG, PNG или WEBP · до 10 МБ</p><button id="removeCover" type="button" class="hidden">Удалить обложку</button></div></div></div>
+</div>
+<p id="modalError" role="status"></p>
+<div class="modal-actions"><button type="button" id="deleteBook" class="danger hidden">Удалить книгу</button><div class="modal-actions-right"><button type="button" id="cancelBook">Отмена</button><button type="submit" class="primary" id="saveBook">Сохранить</button></div></div>
+</form>
+</div></div>
+<script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const db=window.supabase.createClient('https://eqfklqcbemutyninqcid.supabase.co','sb_publishable_2xFw2pDkMd_QlQTn67OZWA_NmERmQHV');
-let user=null,lastUserId=null,books=[],draft=null;
-const pending=new Set();
+const bucket='book-covers';
+let user=null,lastUserId=null,books=[],openId=null,editingId=null,busy=false,removeCover=false,previewObjectUrl=null;
+const coverUrls=new Map();
 function status(v){$('status').textContent=v}
-function buildRow(item,isDraft){
- const tr=document.createElement('tr');if(isDraft)tr.className='draft';
- const fields={};const colNames=[['started_on','date','Дата начала чтения'],['finished_on','date','Дата окончания чтения'],['title','text','Название произведения'],['author','text','Автор'],['thoughts','textarea','Мои мысли']];
- for(const [key,type,label] of colNames){
-  const td=document.createElement('td');let el;
-  if(type==='textarea'){el=document.createElement('textarea');el.rows=3;el.maxLength=20000}
-  else{el=document.createElement('input');el.type=type;if(type==='text')el.maxLength=500}
-  el.value=item[key]||'';el.setAttribute('aria-label',label);
-  el.disabled=pending.has(item.id);td.append(el);fields[key]=el;tr.append(td)
- }
- const td=document.createElement('td');const actions=document.createElement('div');actions.className='row-actions';
- const save=document.createElement('button');save.type='button';save.className='save';save.textContent='Сохранить';save.title='Сохранить книгу';save.disabled=pending.has(item.id);
- const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='×';del.title=isDraft?'Отменить добавление':'Удалить книгу';del.setAttribute('aria-label',del.title);del.disabled=pending.has(item.id);
- save.onclick=async()=>{
-  if(!user||pending.has(item.id))return;
-  const title=fields.title.value.trim(),author=fields.author.value.trim(),thoughts=fields.thoughts.value.trim();
-  const started=fields.started_on.value||null,finished=fields.finished_on.value||null;
-  if(!title){status('Укажи название произведения');fields.title.focus();return}
-  if(started&&finished&&finished<started){status('Дата окончания не может быть раньше даты начала');fields.finished_on.focus();return}
-  const payload={started_on:started,finished_on:finished,title,author,thoughts};
-  pending.add(item.id);for(const el of Object.values(fields))el.disabled=true;save.disabled=true;del.disabled=true;
-  try{
-   if(isDraft){
-    const {data,error}=await db.from('reading_books').insert({user_id:user.id,...payload}).select('id,started_on,finished_on,title,author,thoughts,created_at').single();
-    if(error)throw error;books.unshift(data);draft=null
-   }else{
-    const {error}=await db.from('reading_books').update({...payload,updated_at:new Date().toISOString()}).eq('id',item.id).eq('user_id',user.id);
-    if(error)throw error;Object.assign(item,payload)
-   }
-   status('Сохранено');render()
-  }catch(e){status('Ошибка сохранения: '+e.message);for(const el of Object.values(fields))el.disabled=false;save.disabled=false;del.disabled=false}
-  finally{pending.delete(item.id)}
- };
- del.onclick=async()=>{
-  if(pending.has(item.id))return;
-  if(isDraft){draft=null;render();status('');return}
-  if(!confirm('Удалить «'+item.title+'»?'))return;
-  pending.add(item.id);save.disabled=true;del.disabled=true;
-  try{const {error}=await db.from('reading_books').delete().eq('id',item.id).eq('user_id',user.id);if(error)throw error;
-   books=books.filter(b=>b.id!==item.id);status('');render()
-  }catch(e){status('Ошибка удаления: '+e.message);save.disabled=false;del.disabled=false}
-  finally{pending.delete(item.id)}
- };
- actions.append(save,del);td.append(actions);tr.append(td);return tr
-}
+function fmtDate(v){if(!v)return '—';const parts=v.split('-');return parts.length===3?parts.reverse().join('.'):v}
+function el(tag,cls,text){const out=document.createElement(tag);if(cls)out.className=cls;if(text!==undefined)out.textContent=text;return out}
 function render(){
- const body=$('booksBody');body.replaceChildren();
- $('booksCount').textContent='Прочитано: '+books.filter(b=>b.finished_on).length+' · В процессе: '+books.filter(b=>!b.finished_on).length;
- $('addBook').disabled=!!draft;
- if(draft)body.append(buildRow(draft,true));
- for(const item of books)body.append(buildRow(item,false));
- if(!draft&&!books.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='Добавь первую книгу';tr.append(td);body.append(tr)}
+ const grid=$('booksGrid');grid.replaceChildren();
+ $('booksCount').textContent='Прочитано: '+books.filter(x=>x.finished_on).length+' · В процессе: '+books.filter(x=>!x.finished_on).length;
+ if(!books.length){grid.append(el('div','empty','Книг пока нет. Добавь первую.'));return}
+ for(const book of books){
+  const tile=el('article','book-tile');const expanded=openId===book.id;
+  if(expanded){
+   const details=el('div','book-details');const head=el('div','book-details-head');
+   const back=el('button','icon-btn','←');back.type='button';back.title='Вернуться к книгам';back.setAttribute('aria-label','Вернуться к книгам');back.onclick=()=>{openId=null;render()};
+   const edit=el('button','icon-btn','✎');edit.type='button';edit.title='Редактировать';edit.setAttribute('aria-label','Редактировать '+book.title);edit.onclick=()=>showForm(book);
+   head.append(back,edit);
+   const dates=el('div','book-dates',fmtDate(book.started_on)+' — '+fmtDate(book.finished_on));
+   const title=el('h2','',book.title);
+   const author=el('div','book-author',book.author||'Автор не указан');
+   const notes=el('div','book-thoughts',book.thoughts||'');
+   details.append(head,dates,title,author,notes);tile.append(details)
+  }else{
+   const button=el('button','cover-action');button.type='button';button.title='Открыть книгу «'+book.title+'»';button.setAttribute('aria-label','Открыть книгу '+book.title);
+   const art=el('div','cover-art');
+   const url=coverUrls.get(book.id);
+   if(url){const img=el('img');img.src=url;img.alt='Обложка: '+book.title;img.loading='lazy';img.onerror=()=>{img.replaceWith(placeholder(book))};art.append(img)}
+   else art.append(placeholder(book));
+   button.append(art);button.onclick=()=>{openId=book.id;render()};tile.append(button)
+  }
+  grid.append(tile)
+ }
 }
-$('addBook').onclick=()=>{if(draft)return;draft={id:'draft',started_on:'',finished_on:'',title:'',author:'',thoughts:''};render();$('booksBody').querySelector('.draft input[type=date]').focus()};
+function placeholder(book){
+ const ph=el('div','cover-placeholder');
+ ph.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-2.8-2-5.8-2.3-9-1.6v14c3.2-.7 6.2-.4 9 1.6m0-14c2.8-2 5.8-2.3 9-1.6v14c-3.2-.7-6.2-.4-9 1.6m0-14v14"/></svg>';
+ ph.append(el('strong','',book.title),el('span','',book.author||''));return ph
+}
+async function loadCovers(){
+ const owner=user?.id;
+ if(!owner)return;
+ const results=await Promise.all(books.filter(b=>b.cover_path).map(async book=>{
+  const {data,error}=await db.storage.from(bucket).createSignedUrl(book.cover_path,86400);
+  return {id:book.id,url:!error?data?.signedUrl:null}
+ }));
+ if(user?.id!==owner)return;
+ coverUrls.clear();for(const result of results)if(result.url)coverUrls.set(result.id,result.url);
+ render()
+}
+function clearPreview(){
+ if(previewObjectUrl){URL.revokeObjectURL(previewObjectUrl);previewObjectUrl=null}
+}
+function setPreview(url){
+ const host=$('coverPreview');host.replaceChildren();
+ if(url){const img=el('img');img.src=url;img.alt='Обложка';host.append(img)}
+ else host.textContent='Нет обложки'
+}
+function previewFromInputs(){
+ clearPreview();
+ const file=$('coverFile').files[0];
+ if(file){previewObjectUrl=URL.createObjectURL(file);setPreview(previewObjectUrl)}
+ else if(!removeCover&&editingId&&coverUrls.has(editingId))setPreview(coverUrls.get(editingId));
+ else setPreview(null);
+ $('removeCover').classList.toggle('hidden',!file&&!(!removeCover&&editingId&&books.find(b=>b.id===editingId)?.cover_path))
+}
+function showForm(book=null){
+ if(!user)return;
+ editingId=book?.id??null;removeCover=false;clearPreview();
+ $('bookForm').reset();$('modalError').textContent='';
+ $('modalHeading').textContent=book?'Редактировать книгу':'Добавить книгу';
+ $('started_on').value=book?.started_on||'';$('finished_on').value=book?.finished_on||'';
+ $('bookTitle').value=book?.title||'';$('bookAuthor').value=book?.author||'';$('bookThoughts').value=book?.thoughts||'';
+ $('deleteBook').classList.toggle('hidden',!book);
+ $('bookOverlay').classList.remove('hidden');previewFromInputs();$('bookTitle').focus()
+}
+function closeForm(){
+ if(busy)return;
+ $('bookOverlay').classList.add('hidden');editingId=null;removeCover=false;$('coverFile').value='';clearPreview()
+}
+$('addBook').onclick=()=>showForm();
+$('closeModal').onclick=closeForm;$('cancelBook').onclick=closeForm;
+$('bookOverlay').onclick=e=>{if(e.target===$('bookOverlay'))closeForm()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bookOverlay').classList.contains('hidden'))closeForm()});
+$('coverFile').onchange=()=>{removeCover=false;previewFromInputs()};
+$('removeCover').onclick=()=>{removeCover=true;$('coverFile').value='';previewFromInputs()};
+function setBusy(next){
+ busy=next;for(const id of ['saveBook','deleteBook','cancelBook','closeModal'])$(id).disabled=next;
+ $('saveBook').textContent=next?'Сохранение…':'Сохранить';
+}
+function fileKind(file){
+ if(!file)return null;
+ const map={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+ if(!map[file.type])throw Error('Выбери изображение JPG, PNG или WEBP');
+ if(file.size>10*1024*1024)throw Error('Обложка должна быть не больше 10 МБ');
+ if(file.size===0)throw Error('Файл обложки пустой');
+ return map[file.type]
+}
+async function uploadCover(file){
+ const ext=fileKind(file);
+ const path=user.id+'/books/'+crypto.randomUUID()+'.'+ext;
+ const {error}=await db.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw error;
+ return path
+}
+async function safeRemove(path){if(!path)return;try{await db.storage.from(bucket).remove([path])}catch(e){status('Не удалось удалить старую обложку')}}
+$('bookForm').onsubmit=async e=>{
+ e.preventDefault();if(!user||busy)return;
+ const title=$('bookTitle').value.trim(),author=$('bookAuthor').value.trim(),thoughts=$('bookThoughts').value.trim();
+ const started=$('started_on').value||null,finished=$('finished_on').value||null;
+ if(!title){$('modalError').textContent='Укажи название произведения';return}
+ if(started&&finished&&finished<started){$('modalError').textContent='Дата окончания раньше даты начала';return}
+ const file=$('coverFile').files[0]||null;
+ try{fileKind(file)}catch(err){$('modalError').textContent=err.message;return}
+ const old=books.find(b=>b.id===editingId)||null;
+ const payload={title,author,thoughts,started_on:started,finished_on:finished};
+ let uploaded=null;
+ $('modalError').textContent='';setBusy(true);
+ try{
+  if(file){uploaded=await uploadCover(file);payload.cover_path=uploaded}
+  else if(removeCover&&old?.cover_path)payload.cover_path=null;
+  if(old){
+   const {data,error}=await db.from('reading_books').update({...payload,updated_at:new Date().toISOString()}).eq('id',old.id).eq('user_id',user.id).select('id,started_on,finished_on,title,author,thoughts,cover_path,created_at').single();
+   if(error)throw error;
+   books=books.map(x=>x.id===old.id?data:x);
+   if(old.cover_path&&old.cover_path!==data.cover_path)await safeRemove(old.cover_path);
+  }else{
+   const {data,error}=await db.from('reading_books').insert({user_id:user.id,...payload}).select('id,started_on,finished_on,title,author,thoughts,cover_path,created_at').single();
+   if(error)throw error;books.unshift(data)
+  }
+  const id=old?.id||books[0].id;
+  if(uploaded){const {data}=await db.storage.from(bucket).createSignedUrl(uploaded,86400);if(data?.signedUrl)coverUrls.set(id,data.signedUrl)}
+  else if(removeCover)coverUrls.delete(id);
+  openId=null;setBusy(false);closeForm();render();status('Сохранено')
+ }catch(err){
+  if(uploaded)await safeRemove(uploaded);
+  $('modalError').textContent='Ошибка сохранения: '+err.message;
+  setBusy(false)
+ }
+};
+$('deleteBook').onclick=async()=>{
+ if(!user||busy||!editingId)return;
+ const book=books.find(b=>b.id===editingId);
+ if(!book||!confirm('Удалить «'+book.title+'»?'))return;
+ setBusy(true);$('modalError').textContent='';
+ try{
+  const {error}=await db.from('reading_books').delete().eq('id',book.id).eq('user_id',user.id);
+  if(error)throw error;
+  books=books.filter(x=>x.id!==book.id);coverUrls.delete(book.id);
+  if(book.cover_path)await safeRemove(book.cover_path);
+  openId=null;setBusy(false);closeForm();render();status('')
+ }catch(err){$('modalError').textContent='Ошибка удаления: '+err.message;setBusy(false)}
+};
 async function loadBooks(){
  if(!user)return;status('Загрузка книг…');
- const {data,error}=await db.from('reading_books').select('id,started_on,finished_on,title,author,thoughts,created_at').eq('user_id',user.id).order('created_at',{ascending:false});
+ const {data,error}=await db.from('reading_books').select('id,started_on,finished_on,title,author,thoughts,cover_path,created_at').eq('user_id',user.id).order('created_at',{ascending:false});
  if(error){status('Ошибка загрузки: '+error.message);return}
- books=data||[];draft=null;render();status('')
+ books=data||[];openId=null;render();status('');await loadCovers()
 }
 $('logout').onclick=()=>db.auth.signOut();
 $('passwordLogin').onclick=async()=>{
@@ -140,15 +270,18 @@ $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('passwordLogin
 $('send').onclick=async()=>{const email=$('email').value.trim();if(!email)return;const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});$('loginMessage').textContent=error?error.message:'Проверь email'};
 
 
+
 let authenticating=false;
 async function auth(){
  if(authenticating)return;authenticating=true;
  try{
   const {data,error}=await db.auth.getSession();if(error)throw error;
-  user=data?.session?.user||null;
+  const next=data?.session?.user||null;
+  if(user?.id!==next?.id){coverUrls.clear();books=[];openId=null;closeForm()}
+  user=next;
   $('login').classList.toggle('hidden',!!user);$('app').classList.toggle('hidden',!user);
   if(user&&user.id!==lastUserId){lastUserId=user.id;await loadBooks()}
-  if(!user){lastUserId=null;books=[];draft=null;render();status('')}
+  if(!user){lastUserId=null;render();status('')}
  }catch(e){status('Ошибка входа: '+e.message)}
  finally{authenticating=false}
 }
